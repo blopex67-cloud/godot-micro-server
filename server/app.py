@@ -36,7 +36,6 @@ import struct
 import time
 
 from websockets.asyncio.server import serve, ServerConnection
-from websockets.http11 import Response
 
 # Alfabeto sin caracteres confusos (0/O, 1/I/L) para dictar el código por voz.
 CODE_ALPHABET = "ABCDEFGHJKMNPQRSTUVWXYZ23456789"
@@ -277,16 +276,18 @@ async def handler(ws: ServerConnection) -> None:
 
 def process_request(connection, request):
     path = request.path.split("?")[0]
-    body = json.dumps(
-        {
-            "service": "godot-micro-server",
-            "status": "ok",
-            "rooms_active": len(rooms),
-            "max_players_per_room": MAX_PLAYERS,
-        }
-    ).encode()
     if path in ("/", "/health"):
-        return Response(200, "OK", {"Content-Type": "application/json"}, body)
+        payload = json.dumps(
+            {
+                "service": "godot-micro-server",
+                "status": "ok",
+                "rooms_active": len(rooms),
+                "max_players_per_room": MAX_PLAYERS,
+            }
+        )
+        response = connection.respond(200, payload)
+        response.headers["Content-Type"] = "application/json"
+        return response
     return None  # deja pasar el handshake WebSocket
 
 
