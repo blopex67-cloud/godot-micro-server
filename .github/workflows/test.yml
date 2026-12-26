@@ -1,0 +1,28 @@
+name: Pruebas del micro servidor
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Instalar dependencias
+        run: pip install -r server/requirements.txt
+      - name: Arrancar servidor de prueba
+        run: |
+          cd server
+          nohup python app.py > server.log 2>&1 &
+          for i in $(seq 1 20); do
+            curl -s http://127.0.0.1:8765/health && break || sleep 1
+          done
+      - name: Ejecutar pruebas
+        run: python server/test_server.py
+      - name: Mostrar log si algo falla
+        if: failure()
+        run: cat server/server.log
