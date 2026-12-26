@@ -21,7 +21,7 @@ var net: RelayClient
 func _ready() -> void:
 	net = RelayClientScript.new()
 	# CAMBIA ESTA URL por la de tu servidor desplegado. En local deja esta:
-	net.server_url = "ws://127.0.0.1:8765"
+	net.server_url = "wss://godot-micro-server.onrender.com"
 	add_child(net)
 
 	net.connected_to_relay.connect(func(): _status("Conectado al servidor…"))
