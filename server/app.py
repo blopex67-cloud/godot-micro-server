@@ -276,7 +276,7 @@ async def handler(ws: ServerConnection) -> None:
 
 def process_request(connection, request):
     path = request.path.split("?")[0]
-    if path in ("/", "/health"):
+    if path == "/health":
         payload = json.dumps(
             {
                 "service": "godot-micro-server",
