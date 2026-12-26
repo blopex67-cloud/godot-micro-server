@@ -4,7 +4,7 @@ extends Node
 ##
 ## Uso rápido:
 ##   var net := RelayClient.new()
-##   net.server_url = "wss://tu-servidor.onrender.com"
+##   net.server_url = "wss://godot-micro-server.onrender.com"
 ##   add_child(net)
 ##   net.room_created.connect(func(code, _id): print("Código: ", code))
 ##   net.data_received.connect(_on_data)
@@ -24,7 +24,7 @@ signal room_closed
 signal relay_error(message: String)
 signal data_received(from_peer_id: int, is_broadcast: bool, data: PackedByteArray)
 
-@export var server_url: String = "ws://127.0.0.1:8765"
+@export var server_url: String = "wss://godot-micro-server.onrender.com"
 ## Segundos sin recibir nada antes de dar la conexión por perdida (0 = no vigilar).
 @export var heartbeat_timeout: float = 45.0
 
