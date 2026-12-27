@@ -109,7 +109,7 @@ async def handle_create(client: Client, data: dict) -> None:
     stats["rooms_created"] += 1
     await send_json(
         client,
-        {"t": "created", "code": code, "peer_id": 1, "is_host": True},
+        {"t": "created", "code": code, "peer_id": 1, "is_host": True, "name": name},
     )
 
 
